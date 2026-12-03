@@ -6,6 +6,7 @@ from sqlalchemy import create_engine, pool
 
 from app.core.config import settings
 from app.db.base import Base
+import app.models  # noqa: F401
 
 
 # Alembic configuration
