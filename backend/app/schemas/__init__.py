@@ -23,3 +23,9 @@ from app.schemas.service import (
     ServiceUpdate,
     ServiceResponse,
 )
+
+from app.schemas.appointment import (
+    AppointmentCreate,
+    AppointmentUpdate,
+    AppointmentResponse,
+)
