@@ -17,3 +17,9 @@ from app.schemas.barber_availability import (
     BarberAvailabilityUpdate,
     BarberAvailabilityResponse,
 )
+
+from app.schemas.service import (
+    ServiceCreate,
+    ServiceUpdate,
+    ServiceResponse,
+)
