@@ -29,3 +29,9 @@ from app.schemas.appointment import (
     AppointmentUpdate,
     AppointmentResponse,
 )
+
+from app.schemas.travel_expense import (
+    TravelExpenseCreate,
+    TravelExpenseUpdate,
+    TravelExpenseResponse,
+)
