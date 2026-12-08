@@ -1,25 +1,30 @@
 from datetime import time
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    field_validator,
+    model_validator,
+)
+
 
 class BarberAvailabilityCreate(BaseModel):
     """
     Schema for creating a barber availability schedule.
 
-    barber_id is excluded because the authenticated
-    barber's ID should be assigned by the backend.
+    barber_id is assigned by the backend using the
+    authenticated barber's account.
     """
 
     day_of_week: int = Field(
         ge=0,
         le=6,
-        description="Monday = 0, Sunday = 6"
+        description="Monday = 0, Sunday = 6",
     )
 
     start_time: time
-
     end_time: time
-
     is_available: bool = True
 
     @model_validator(mode="after")
@@ -34,28 +39,37 @@ class BarberAvailabilityCreate(BaseModel):
 
 class BarberAvailabilityUpdate(BaseModel):
     """
-    Schema for updating an existing barber availability record.
-
-    All fields are optional to support partial updates.
+    Schema for partially updating an availability record.
     """
 
     day_of_week: int | None = Field(
         default=None,
         ge=0,
-        le=6
+        le=6,
     )
 
     start_time: time | None = None
-
     end_time: time | None = None
-
     is_available: bool | None = None
+
+    @field_validator(
+        "day_of_week",
+        "start_time",
+        "end_time",
+        "is_available",
+        mode="before",
+    )
+    @classmethod
+    def reject_null_values(cls, value):
+        if value is None:
+            raise ValueError(
+                "This field cannot be null."
+            )
+
+        return value
 
     @model_validator(mode="after")
     def validate_time_range(self):
-        # Validate the time range when both values
-        # are supplied in the same update request.
-
         if (
             self.start_time is not None
             and self.end_time is not None
@@ -70,7 +84,7 @@ class BarberAvailabilityUpdate(BaseModel):
 
 class BarberAvailabilityResponse(BaseModel):
     """
-    Schema returned when the API provides barber availability information.
+    Schema returned when the API provides availability information.
     """
 
     id: int

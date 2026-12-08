@@ -1,4 +1,6 @@
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
 
 class Settings(BaseSettings):
     """
@@ -16,12 +18,17 @@ class Settings(BaseSettings):
     # Database configuration
     database_url: str
 
+    # JWT authentication settings
+    secret_key: str = Field(min_length=32)
+    algorithm: str = "HS256"
+    access_token_expire_minutes: int = Field(default=30, gt=0)
+
     # Pydantic Settings configuration
     model_config = SettingsConfigDict(
         env_file="../.env",
         env_file_encoding="utf-8",
         case_sensitive=False,
-        extra="ignore"
+        extra="ignore",
     )
 
 

@@ -59,7 +59,14 @@ class AppointmentCreate(BaseModel):
 
         return value
 
+class AppointmentStatusUpdate(BaseModel):
+    """Schema for barber-controlled appointment status changes."""
 
+    status: Literal[
+        "confirmed",
+        "completed",
+        "cancelled",
+    ]
 
 class AppointmentUpdate(BaseModel):
     """Schema for partially updating an appointment."""

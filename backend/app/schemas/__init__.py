@@ -32,6 +32,7 @@ from app.schemas.service import (
 from app.schemas.appointment import (
     AppointmentCreate,
     AppointmentUpdate,
+    AppointmentStatusUpdate,
     AppointmentResponse,
 )
 
@@ -47,4 +48,10 @@ from app.schemas.client_incident import (
     ClientIncidentCreate,
     ClientIncidentUpdate,
     ClientIncidentResponse,
+)
+
+# Authentication Schemas
+from app.schemas.auth import (
+    LoginRequest,
+    TokenResponse,
 )

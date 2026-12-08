@@ -84,6 +84,19 @@ class ServiceUpdate(BaseModel):
 
     is_active: bool | None = None
 
+    @field_validator(
+        "name",
+        "duration_minutes",
+        "price",
+        mode="before",
+    )
+    @classmethod
+    def reject_null_required_fields(cls, value):
+        if value is None:
+            raise ValueError("This field cannot be null.")
+
+        return value
+
     @field_validator("name")
     @classmethod
     def validate_name(cls, value: str | None) -> str | None:
