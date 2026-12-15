@@ -189,6 +189,135 @@ def check_appointment_conflict(
             detail="The requested time conflicts with an existing appointment.",
         )
 
+@router.get(
+    "/available-slots",
+    summary="Get available appointment times",
+)
+def get_available_slots(
+    service_id: int,
+    appointment_date: date,
+    db: Session = Depends(get_db),
+):
+    """
+    Return available appointment start and end times
+    for a selected service and date.
+    """
+
+    # Use South African local time.
+    current_datetime = datetime.now(SA_TIMEZONE)
+
+    # Reject dates in the past.
+    if appointment_date < current_datetime.date():
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail="Please select today or a future date.",
+        )
+
+    # Retrieve the single active barber.
+    barber = get_active_barber(db)
+
+    # Retrieve the requested active service.
+    service = db.scalar(
+        select(Service).where(
+            Service.id == service_id,
+            Service.is_active.is_(True),
+        )
+    )
+
+    if service is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="The requested service does not exist or is inactive.",
+        )
+
+    # Retrieve the barber's working hours for the selected weekday.
+    availability_records = list(
+        db.scalars(
+            select(BarberAvailability).where(
+                BarberAvailability.barber_id == barber.id,
+                BarberAvailability.day_of_week == appointment_date.weekday(),
+                BarberAvailability.is_available.is_(True),
+            )
+        ).all()
+    )
+
+    # No working hours means no available appointments.
+    if not availability_records:
+        return []
+
+    # Retrieve all bookings that occupy the selected date.
+    existing_appointments = list(
+        db.scalars(
+            select(Appointment).where(
+                Appointment.barber_id == barber.id,
+                Appointment.appointment_date == appointment_date,
+                Appointment.status.in_(ACTIVE_APPOINTMENT_STATUSES),
+            )
+        ).all()
+    )
+
+    available_slots = set()
+
+    # Generate possible appointment times.
+    for working_hours in availability_records:
+
+        slot_start = datetime.combine(
+            appointment_date,
+            working_hours.start_time,
+        )
+
+        working_end = datetime.combine(
+            appointment_date,
+            working_hours.end_time,
+        )
+
+        while True:
+
+            slot_end = slot_start + timedelta(
+                minutes=service.duration_minutes
+            )
+
+            # The entire service must fit within working hours.
+            if slot_end > working_end:
+                break
+
+            start_time = slot_start.time()
+            end_time = slot_end.time()
+
+            # Exclude appointments that have already started.
+            slot_datetime = datetime.combine(
+                appointment_date,
+                start_time,
+                tzinfo=SA_TIMEZONE,
+            )
+
+            if slot_datetime <= current_datetime:
+                slot_start += timedelta(minutes=15)
+                continue
+
+            # Check whether this slot overlaps an existing booking.
+            has_conflict = any(
+                appointment.start_time < end_time
+                and appointment.end_time > start_time
+                for appointment in existing_appointments
+            )
+
+            if not has_conflict:
+                available_slots.add((start_time, end_time))
+
+            # Move to the next 15-minute interval.
+            slot_start += timedelta(minutes=15)
+
+    # Return unique slots in chronological order.
+    sorted_slots = sorted(available_slots)
+
+    return [
+        {
+            "start_time": start_time.isoformat(timespec="minutes"),
+            "end_time": end_time.isoformat(timespec="minutes"),
+        }
+        for start_time, end_time in sorted_slots
+    ]
 
 @router.post(
     "/",

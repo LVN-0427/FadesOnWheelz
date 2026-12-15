@@ -127,3 +127,391 @@
     }
 
 }
+
+
+/* =========================================
+   CUSTOMER SERVICES CATALOGUE
+========================================= */
+
+/* Services Section */
+#services {
+    scroll-margin-top: 90px;
+}
+
+
+/* Services Loading */
+.services-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 45px 20px;
+}
+
+.services-loading p {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+}
+
+
+/* Services Error and Empty States */
+.services-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 45px 20px;
+    text-align: center;
+}
+
+.services-message > i {
+    font-size: 2rem;
+    color: var(--color-text-secondary);
+}
+
+.services-message p {
+    margin: 0;
+    color: var(--color-text-secondary);
+}
+
+.services-message[hidden],
+.services-loading[hidden],
+.selected-service-feedback[hidden] {
+    display: none !important;
+}
+
+
+/* Services Container */
+#servicesContainer[hidden] {
+    display: none !important;
+}
+
+
+/* Individual Service Card */
+.service-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 290px;
+    padding: 24px;
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border, #e5e7eb);
+    border-radius: var(--radius-lg);
+    transition:
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast),
+        transform var(--transition-fast);
+}
+
+.service-card:hover {
+    border-color: var(--color-primary);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    transform: translateY(-3px);
+}
+
+
+/* Service Icon */
+.service-card-icon {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    color: var(--color-primary);
+    background-color: var(--color-primary-light);
+    border-radius: var(--radius-md);
+    font-size: 1.3rem;
+}
+
+
+/* Service Information */
+.service-card-content {
+    flex: 1;
+}
+
+.service-card-title {
+    margin-bottom: 9px;
+    color: var(--color-text);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.service-card-description {
+    margin-bottom: 18px;
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+
+/* Service Price and Duration */
+.service-card-details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.service-card-price {
+    color: var(--color-primary);
+    font-size: 1.3rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.service-card-duration {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-text-secondary);
+    font-size: 0.8rem;
+}
+
+
+/* Service Selection Button */
+.service-select-button {
+    width: 100%;
+    padding: 11px 16px;
+    color: var(--color-primary);
+    background-color: var(--color-primary-light);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast);
+}
+
+.service-select-button:hover {
+    color: #ffffff;
+    background-color: var(--color-primary);
+}
+
+.service-select-button.selected {
+    color: #ffffff;
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+
+/* Selected Service Feedback */
+.selected-service-feedback {
+    margin-top: 24px;
+    padding: 18px 20px;
+    background-color: var(--color-primary-light);
+    border-radius: var(--radius-md);
+}
+
+.selected-service-feedback > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+.selected-service-feedback > p {
+    margin: 8px 0 0;
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+}
+
+
+/* Mobile Adjustments */
+@media (max-width: 575.98px) {
+
+    .service-card {
+        min-height: 260px;
+        padding: 20px;
+    }
+
+    .service-card-details {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+}
+
+
+/* =========================================
+   CUSTOMER APPOINTMENT BOOKING
+========================================= */
+
+/* Booking Section */
+#booking {
+    scroll-margin-top: 90px;
+}
+
+#booking[hidden] {
+    display: none !important;
+}
+
+
+/* Selected Service Summary */
+.booking-selected-service {
+    margin-bottom: 28px;
+    padding: 20px;
+    background-color: var(--color-primary-light);
+    border-radius: var(--radius-md);
+}
+
+.booking-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--color-text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.booking-selected-service h4 {
+    margin-bottom: 6px;
+    color: var(--color-primary);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.booking-selected-service p {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+}
+
+
+/* Booking Form */
+#bookingForm {
+    max-width: 850px;
+}
+
+#bookingForm .form-label {
+    color: var(--color-text);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+#bookingForm .form-control {
+    min-height: 45px;
+    border-color: var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+#bookingForm textarea.form-control {
+    min-height: auto;
+}
+
+#bookingForm .form-control:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 0.2rem rgba(0, 0, 0, 0.06);
+}
+
+
+/* Available Time Slots */
+.booking-slots {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.booking-slot {
+    min-height: 44px;
+    padding: 10px 14px;
+    color: var(--color-primary);
+    background-color: var(--color-primary-light);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast),
+        border-color var(--transition-fast);
+}
+
+.booking-slot:hover {
+    color: #ffffff;
+    background-color: var(--color-primary);
+}
+
+.booking-slot.selected {
+    color: #ffffff;
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.booking-slot:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+
+/* Booking Loading and Empty States */
+.booking-message {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px;
+    color: var(--color-text-secondary);
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+}
+
+.booking-message[hidden] {
+    display: none !important;
+}
+
+#slotsError[hidden],
+#bookingFeedback[hidden] {
+    display: none !important;
+}
+
+
+/* Booking Feedback */
+#bookingFeedback {
+    max-width: 850px;
+}
+
+
+/* Booking Buttons */
+#confirmBookingButton {
+    min-width: 210px;
+    font-weight: 600;
+}
+
+#confirmBookingButton:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+
+/* Mobile */
+@media (max-width: 575.98px) {
+
+    .booking-selected-service {
+        padding: 16px;
+    }
+
+    .booking-slots {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .booking-slot {
+        padding: 10px 6px;
+        font-size: 0.8rem;
+    }
+
+    #confirmBookingButton {
+        width: 100%;
+    }
+
+}
+

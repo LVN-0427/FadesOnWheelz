@@ -15,6 +15,16 @@ export const API_ENDPOINTS = Object.freeze({
         REGISTER: "/auth/register",
         LOGIN: "/auth/login",
         ME: "/auth/me"
+    },
+
+    SERVICES: {
+        LIST: "/services/",
+        DETAIL: (serviceId) => `/services/${serviceId}`
+    },
+
+    APPOINTMENTS: {
+        AVAILABLE_SLOTS: "/appointments/available-slots",
+        CREATE: "/appointments/"
     }
 
 });

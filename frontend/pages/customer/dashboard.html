@@ -107,6 +107,15 @@
 
                             <span>My Appointments</span>
                         </a>
+			<a href="#services"
+    			   class="sidebar-link"
+			>
+    			    <span class="sidebar-link-icon">
+        		        <i class="bi bi-scissors"></i>
+    			    </span>
+
+    			    <span>Browse Services</span>
+			</a>
 
                     </nav>
 
@@ -312,6 +321,284 @@
                     </div>
 
                 </section>
+		
+                <!-- Available Services -->
+                <section
+                    class="content-section"
+                    id="services"
+                >
+
+                    <div class="app-card">
+
+                        <div class="app-card-header">
+
+                            <div>
+
+                                <h3 class="app-card-title">
+                                    Our Services
+                                </h3>
+
+                                <p class="app-card-description">
+                                    Choose from our available grooming services.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Services Loading State -->
+                        <div
+                            id="servicesLoading"
+                            class="services-loading"
+                        >
+                            <div
+                                class="spinner-border text-primary-brand"
+                                role="status"
+                            >
+                                <span class="visually-hidden">
+                                    Loading services...
+                                </span>
+                            </div>
+
+                            <p>Loading available services...</p>
+                        </div>
+
+
+                        <!-- Services Error State -->
+                        <div
+                            id="servicesError"
+                            class="services-message"
+                            hidden
+                            role="alert"
+                        >
+                            <i class="bi bi-exclamation-circle"></i>
+
+                            <p id="servicesErrorMessage">
+                                Unable to load services.
+                            </p>
+
+                            <button
+                                type="button"
+                                class="btn btn-outline-primary"
+                                id="retryServicesButton"
+                            >
+                                Try Again
+                            </button>
+                        </div>
+
+
+                        <!-- Services Empty State -->
+                        <div
+                            id="servicesEmpty"
+                            class="services-message"
+                            hidden
+                        >
+                            <i class="bi bi-scissors"></i>
+
+                            <p>
+                                No services are currently available.
+                            </p>
+                        </div>
+
+
+                        <!-- Service Cards -->
+                        <div
+                            class="row g-4"
+                            id="servicesContainer"
+                            hidden
+                        >
+                        </div>
+
+
+                        <!-- Selected Service Feedback -->
+                        <div
+                            class="selected-service-feedback"
+                            id="selectedServiceFeedback"
+                            hidden
+                            aria-live="polite"
+                        >
+                            <div>
+                                <i class="bi bi-check-circle-fill"></i>
+
+                                <span id="selectedServiceMessage"></span>
+                            </div>
+
+                            <p>
+                                Your service is ready. Continue to choose your
+                                preferred appointment date and time.
+                            </p>
+
+                            <button
+                                type="button"
+                                class="btn btn-primary mt-3"
+                                id="startBookingButton"
+                            >
+                                <i class="bi bi-calendar-check me-2"></i>
+                                Continue to Booking
+                            </button>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Appointment Booking -->
+                <section
+                    class="content-section"
+                    id="booking"
+                    hidden
+                >
+                    <div class="app-card">
+
+                        <div class="app-card-header">
+                            <div>
+                                <h3 class="app-card-title">
+                                    Book Your Appointment
+                                </h3>
+
+                                <p class="app-card-description">
+                                    Select your preferred date and available time.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Selected Service -->
+                        <div class="booking-selected-service">
+                            <span class="booking-label">Selected Service</span>
+                            <h4 id="bookingServiceName">No service selected</h4>
+                            <p id="bookingServiceDetails"></p>
+                        </div>
+
+                        <form id="bookingForm">
+
+                            <!-- Appointment Date -->
+                            <div class="mb-4">
+                                <label for="appointmentDate" class="form-label">
+                                    Appointment Date
+                                </label>
+
+                                <input
+                                    type="date"
+                                    class="form-control"
+                                    id="appointmentDate"
+                                    required
+                                >
+
+                                <small class="form-text text-muted">
+                                    Select a date to see available appointment times.
+                                </small>
+                            </div>
+
+                            <!-- Available Time Slots -->
+                            <div class="mb-4">
+                                <label class="form-label">
+                                    Available Appointment Times
+                                </label>
+
+                                <div
+                                    id="slotsLoading"
+                                    class="booking-message"
+                                    hidden
+                                >
+                                    <div class="spinner-border spinner-border-sm"></div>
+                                    <span>Loading available times...</span>
+                                </div>
+
+                                <div
+                                    id="slotsError"
+                                    class="alert alert-danger"
+                                    role="alert"
+                                    hidden
+                                ></div>
+
+                                <div
+                                    id="slotsEmpty"
+                                    class="booking-message"
+                                    hidden
+                                >
+                                    No available appointments for this date.
+                                    Please choose another date.
+                                </div>
+
+                                <div
+                                    id="availableSlots"
+                                    class="booking-slots"
+                                ></div>
+
+                                <input
+                                    type="hidden"
+                                    id="selectedStartTime"                                    
+                                >
+                            </div>
+
+                            <!-- Service Address -->
+                            <div class="mb-4">
+                                <label for="serviceAddress" class="form-label">
+                                    Service Address
+                                </label>
+
+                                <textarea
+                                    class="form-control"
+                                    id="serviceAddress"
+                                    rows="3"
+                                    minlength="5"
+                                    maxlength="500"
+                                    placeholder="Enter the address where the barber should meet you."
+                                    required
+                                ></textarea>
+                            </div>
+
+                            <!-- Optional Notes -->
+                            <div class="mb-4">
+                                <label for="bookingNotes" class="form-label">
+                                    Additional Notes
+                                    <span class="text-muted">(Optional)</span>
+                                </label>
+
+                                <textarea
+                                    class="form-control"
+                                    id="bookingNotes"
+                                    rows="3"
+                                    maxlength="2000"
+                                    placeholder="Any additional instructions?"
+                                ></textarea>
+                            </div>
+
+                            <!-- Booking Feedback -->
+                            <div
+                                id="bookingFeedback"
+                                class="alert"
+                                role="alert"
+                                hidden
+                            ></div>
+
+                            <!-- Submit -->
+                            <div class="d-flex flex-wrap gap-2">
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-primary"
+                                    id="confirmBookingButton"
+                                    disabled
+                                >
+                                    <i class="bi bi-check-circle me-2"></i>
+                                    Confirm Appointment
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="btn btn-outline-secondary"
+                                    id="cancelBookingButton"
+                                >
+                                    Cancel
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+                </section>
 
 
                 <!-- Upcoming Appointments -->
@@ -378,6 +665,18 @@
     <script
         type="module"
         src="/assets/js/pages/customer/dashboard.js"
+    ></script>
+
+    <!-- Customer Services JavaScript -->
+    <script
+    type="module"
+    src="/assets/js/pages/customer/services.js"
+    ></script>
+
+    <!-- Customer Booking JavaScript -->
+    <script
+        type="module"
+        src="/assets/js/pages/customer/booking.js"
     ></script>
 
 </body>
