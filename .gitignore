@@ -32,3 +32,7 @@ build/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Local backup files
+*.backup
+*.bak

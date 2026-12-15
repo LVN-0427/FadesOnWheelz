@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Sign in to your FadesOnWheelz account and manage your barber appointments."
+    >
+
+    <title>Sign In | FadesOnWheelz</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- FadesOnWheelz Stylesheets -->
+    <link href="/assets/css/variables.css" rel="stylesheet">
+    <link href="/assets/css/main.css" rel="stylesheet">
+    <link href="/assets/css/pages/auth.css" rel="stylesheet">
+
+</head>
+
+<body class="auth-page">
+
+    <main class="auth-wrapper">
+
+        <div class="container-fluid p-0">
+
+            <div class="row g-0 min-vh-100">
+
+                <!-- Branding Panel -->
+                <section class="col-lg-6 auth-brand-panel">
+
+                    <div class="auth-brand-content">
+
+                        <!-- Brand -->
+                        <a href="/" class="auth-brand">
+
+                            <span class="auth-brand-icon">
+                                <i class="bi bi-scissors"></i>
+                            </span>
+
+                            <span>FadesOnWheelz</span>
+
+                        </a>
+
+                        <!-- Main Branding Content -->
+                        <div class="auth-brand-message">
+
+                            <span class="auth-eyebrow">
+                                PREMIUM MOBILE BARBERING
+                            </span>
+
+                            <h1>
+                                Your style.
+                                <span>Your schedule.</span>
+                                Your barber.
+                            </h1>
+
+                            <p>
+                                Experience convenient, professional
+                                grooming without leaving the comfort
+                                of your home.
+                            </p>
+
+                        </div>
+
+                        <!-- Brand Footer -->
+                        <div class="auth-brand-footer">
+
+                            <span>
+                                <i class="bi bi-geo-alt"></i>
+                                Professional grooming, delivered to you.
+                            </span>
+
+                            <span>
+                                &copy; <span id="currentYear"></span>
+                                FadesOnWheelz
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Login Form Panel -->
+                <section class="col-lg-6 auth-form-panel">
+
+                    <div class="auth-form-container">
+
+                        <!-- Mobile Brand -->
+                        <a href="/" class="auth-mobile-brand">
+
+                            <i class="bi bi-scissors"></i>
+
+                            FadesOnWheelz
+
+                        </a>
+
+
+                        <!-- Form Heading -->
+                        <div class="auth-heading">
+
+                            <span class="auth-eyebrow">
+                                WELCOME BACK
+                            </span>
+
+                            <h2>Sign in to your account</h2>
+
+                            <p>
+                                Enter your details below to continue.
+                            </p>
+
+                        </div>
+
+
+                        <!-- API Feedback -->
+                        <div
+                            id="loginAlert"
+                            class="alert d-none"
+                            role="alert"
+                            aria-live="polite"
+                        ></div>
+
+
+                        <!-- Login Form -->
+                        <form id="loginForm" novalidate>
+
+                            <!-- Email -->
+                            <div class="mb-4">
+
+                                <label
+                                    for="email"
+                                    class="form-label"
+                                >
+                                    Email address
+                                </label>
+
+                                <div class="auth-input-wrapper">
+
+                                    <i class="bi bi-envelope auth-input-icon"></i>
+
+                                    <input
+                                        type="email"
+                                        class="form-control auth-input"
+                                        id="email"
+                                        name="email"
+                                        placeholder="you@example.com"
+                                        autocomplete="email"
+                                        maxlength="255"
+                                        required
+                                    >
+
+                                </div>
+
+                                <div
+                                    class="invalid-feedback"
+                                    id="emailError"
+                                ></div>
+
+                            </div>
+
+
+                            <!-- Password -->
+                            <div class="mb-3">
+
+                                <div class="d-flex justify-content-between">
+
+                                    <label
+                                        for="password"
+                                        class="form-label"
+                                    >
+                                        Password
+                                    </label>
+
+                                </div>
+
+                                <div class="auth-input-wrapper">
+
+                                    <i class="bi bi-lock auth-input-icon"></i>
+
+                                    <input
+                                        type="password"
+                                        class="form-control auth-input"
+                                        id="password"
+                                        name="password"
+                                        placeholder="Enter your password"
+                                        autocomplete="current-password"
+                                        maxlength="128"
+                                        required
+                                    >
+
+                                    <button
+                                        type="button"
+                                        class="auth-password-toggle"
+                                        id="togglePassword"
+                                        aria-label="Show password"
+                                    >
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+
+                                </div>
+
+                                <div
+                                    class="invalid-feedback"
+                                    id="passwordError"
+                                ></div>
+
+                            </div>
+
+
+                            <!-- Submit -->
+                            <button
+                                type="submit"
+                                class="btn auth-submit-btn w-100"
+                                id="loginButton"
+                            >
+
+                                <span id="loginButtonText">
+                                    Sign In
+                                </span>
+
+                                <i class="bi bi-arrow-right ms-2"></i>
+
+                            </button>
+
+                        </form>
+
+
+                        <!-- Registration Link -->
+                        <div class="auth-switch">
+
+                            <p>
+                                Don't have an account?
+
+                                <a href="/pages/auth/register.html">
+                                    Create an account
+                                </a>
+                            </p>
+
+                        </div>
+
+
+                        <!-- Security Note -->
+                        <div class="auth-security-note">
+
+                            <i class="bi bi-shield-check"></i>
+
+                            <span>
+                                Your account is protected by secure authentication.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- Bootstrap JavaScript -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    ></script>
+
+    <!-- Login Page JavaScript -->
+    <script
+        type="module"
+        src="/assets/js/pages/auth/login.js"
+    ></script>
+
+</body>
+
+</html>

@@ -1,0 +1,233 @@
+/* =========================================
+   FADESONWHEELZ - GLOBAL STYLES
+========================================= */
+
+/* Global reset */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    font-family: var(--font-primary);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-normal);
+
+    color: var(--color-text);
+    background-color: var(--color-background);
+
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Typography */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    color: var(--color-charcoal);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.3;
+}
+
+h1 {
+    font-size: var(--font-size-3xl);
+}
+
+h2 {
+    font-size: var(--font-size-2xl);
+}
+
+h3 {
+    font-size: var(--font-size-xl);
+}
+
+p {
+    margin-bottom: var(--spacing-md);
+    color: var(--color-text-secondary);
+}
+
+small {
+    font-size: var(--font-size-xs);
+}
+
+/* Links */
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--color-primary-hover);
+}
+
+/* Images */
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Buttons */
+
+.btn {
+    font-family: var(--font-primary);
+    font-weight: var(--font-weight-medium);
+    border-radius: var(--radius-md);
+    padding: 0.625rem 1.125rem;
+    transition: all var(--transition-fast);
+}
+
+.btn-primary {
+    color: var(--color-charcoal);
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    color: var(--color-charcoal);
+    background-color: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+}
+
+.btn-outline-primary {
+    color: var(--color-primary-hover);
+    border-color: var(--color-primary);
+}
+
+.btn-outline-primary:hover {
+    color: var(--color-charcoal);
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+/* Form controls */
+
+.form-control,
+.form-select {
+    min-height: 44px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-family: var(--font-primary);
+    font-size: var(--font-size-sm);
+    color: var(--color-text);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 0.2rem rgba(197, 139, 82, 0.15);
+}
+
+/* Labels */
+
+.form-label {
+    margin-bottom: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-charcoal);
+}
+
+/* Tables */
+
+.table {
+    color: var(--color-text);
+    vertical-align: middle;
+}
+
+.table thead th {
+    padding: 1rem;
+    background-color: var(--color-background);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.table tbody td {
+    padding: 1rem;
+    border-color: var(--color-border);
+}
+
+/* Badges */
+
+.badge {
+    font-weight: var(--font-weight-medium);
+    padding: 0.45rem 0.7rem;
+    border-radius: var(--radius-full);
+}
+
+/* Utility classes */
+
+.text-primary-brand {
+    color: var(--color-primary) !important;
+}
+
+.text-secondary-custom {
+    color: var(--color-text-secondary) !important;
+}
+
+.bg-primary-brand {
+    background-color: var(--color-primary) !important;
+}
+
+.bg-charcoal {
+    background-color: var(--color-charcoal) !important;
+}
+
+.bg-ivory {
+    background-color: var(--color-ivory) !important;
+}
+
+.border-custom {
+    border: 1px solid var(--color-border) !important;
+}
+
+.rounded-custom {
+    border-radius: var(--radius-lg) !important;
+}
+
+/* Selection */
+
+::selection {
+    color: var(--color-charcoal);
+    background-color: var(--color-primary-light);
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #C5C8CC;
+    border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-text-muted);
+}

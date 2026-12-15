@@ -1,0 +1,488 @@
+/* =========================================
+   FADESONWHEELZ - AUTHENTICATION PAGES
+========================================= */
+
+/* Page foundation */
+
+.auth-page {
+    min-height: 100vh;
+    margin: 0;
+    background: #ffffff;
+}
+
+.auth-wrapper {
+    min-height: 100vh;
+}
+
+.auth-wrapper .row {
+    min-height: 100vh;
+}
+
+/* =========================================
+   BRANDING PANEL
+========================================= */
+
+.auth-brand-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    min-height: 100vh;
+    padding: 64px;
+
+    color: #ffffff;
+    background: #17191c;
+    overflow: hidden;
+}
+
+.auth-brand-panel::before,
+.auth-brand-panel::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(197, 139, 82, 0.2);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.auth-brand-panel::before {
+    width: 480px;
+    height: 480px;
+    right: -190px;
+    bottom: -190px;
+}
+
+.auth-brand-panel::after {
+    width: 340px;
+    height: 340px;
+    right: -120px;
+    bottom: -120px;
+}
+
+.auth-brand-content {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    width: 100%;
+    max-width: 520px;
+    min-height: 540px;
+    margin: auto;
+}
+
+/* Brand logo */
+
+.auth-brand,
+.auth-mobile-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #c58b52;
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.auth-brand:hover,
+.auth-mobile-brand:hover {
+    color: #d7a875;
+}
+
+.auth-brand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+/* Branding message */
+
+.auth-brand-message {
+    max-width: 470px;
+    margin: auto 0;
+    padding: 55px 0;
+}
+
+.auth-eyebrow {
+    display: block;
+    margin-bottom: 18px;
+
+    color: #c58b52;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.auth-brand-message h1 {
+    margin-bottom: 22px;
+
+    color: #ffffff;
+    font-size: clamp(2.2rem, 4vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+}
+
+.auth-brand-message h1 span {
+    display: block;
+    color: #c58b52;
+}
+
+.auth-brand-message p {
+    max-width: 410px;
+    margin: 0;
+
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* Branding footer */
+
+.auth-brand-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 12px;
+}
+
+.auth-brand-footer span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* =========================================
+   FORM PANEL
+========================================= */
+
+.auth-form-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    min-height: 100vh;
+    padding: 60px 48px;
+
+    background: #ffffff;
+}
+
+.auth-form-container {
+    width: 100%;
+    max-width: 440px;
+}
+
+/* Hide mobile logo on desktop */
+
+.auth-mobile-brand {
+    display: none;
+}
+
+/* Form heading */
+
+.auth-heading {
+    margin-bottom: 34px;
+}
+
+.auth-heading .auth-eyebrow {
+    margin-bottom: 12px;
+}
+
+.auth-heading h2 {
+    margin: 0 0 10px;
+
+    color: #17191c;
+    font-size: 29px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.6px;
+}
+
+.auth-heading p {
+    margin: 0;
+
+    color: #777d84;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   FORM ELEMENTS
+========================================= */
+
+.auth-form-panel .form-label {
+    display: block;
+    margin-bottom: 10px;
+
+    color: #292d32;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.auth-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.auth-input-icon {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    z-index: 2;
+
+    color: #92979d;
+    font-size: 16px;
+
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.auth-input {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 46px 12px 45px;
+
+    color: #292d32;
+    background: #ffffff;
+    border: 1px solid #dfe2e5;
+    border-radius: 10px;
+
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-input::placeholder {
+    color: #a0a5ab;
+}
+
+.auth-input:focus {
+    border-color: #c58b52;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(197, 139, 82, 0.14);
+}
+
+.auth-input.is-invalid {
+    border-color: #dc3545;
+}
+
+.auth-input-wrapper:has(.auth-input.is-invalid) + .invalid-feedback {
+    display: block;
+}
+
+/* Password visibility button */
+
+.auth-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 28px;
+    height: 28px;
+    padding: 0;
+
+    color: #92979d;
+    background: transparent;
+    border: none;
+
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+.auth-password-toggle:hover {
+    color: #c58b52;
+}
+
+.auth-password-toggle:focus-visible {
+    outline: 2px solid #c58b52;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* Validation feedback */
+
+.auth-form-panel .invalid-feedback {
+    margin-top: 6px;
+    font-size: 12px;
+}
+
+/* =========================================
+   SUBMIT BUTTON
+========================================= */
+
+.auth-submit-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 50px;
+    margin-top: 12px;
+    padding: 12px 20px;
+
+    color: #ffffff;
+    background: #17191c;
+    border: 1px solid #17191c;
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.auth-submit-btn:hover {
+    color: #ffffff;
+    background: #c58b52;
+    border-color: #c58b52;
+}
+
+.auth-submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   REGISTRATION LINK
+========================================= */
+
+.auth-switch {
+    margin-top: 28px;
+    text-align: center;
+}
+
+.auth-switch p {
+    margin: 0;
+    color: #777d84;
+    font-size: 14px;
+}
+
+.auth-switch a {
+    color: #b47b43;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-switch a:hover {
+    color: #17191c;
+    text-decoration: underline;
+}
+
+/* =========================================
+   SECURITY NOTE
+========================================= */
+
+.auth-security-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    margin-top: 24px;
+
+    color: #777d84;
+    font-size: 13px;
+}
+
+.auth-security-note i {
+    color: #92979d;
+    font-size: 16px;
+}
+
+/* =========================================
+   ALERTS
+========================================= */
+
+.auth-form-panel .alert {
+    margin-bottom: 22px;
+    font-size: 13px;
+    border-radius: 8px;
+}
+
+/* =========================================
+   REGISTRATION PAGE SUPPORT
+========================================= */
+
+.auth-register-form {
+    width: 100%;
+    max-width: 520px;
+}
+
+.auth-register-form .auth-heading {
+    margin-bottom: 26px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 991.98px) {
+    .auth-brand-panel {
+        padding: 40px;
+    }
+
+    .auth-form-panel {
+        padding: 40px 30px;
+    }
+
+    .auth-brand-message h1 {
+        font-size: clamp(2rem, 4vw, 2.8rem);
+    }
+}
+
+@media (max-width: 767.98px) {
+    .auth-brand-panel {
+        display: none;
+    }
+
+    .auth-form-panel {
+        min-height: 100vh;
+        padding: 40px 28px;
+    }
+
+    .auth-form-container {
+        max-width: 460px;
+    }
+
+    .auth-mobile-brand {
+        display: inline-flex;
+        margin-bottom: 42px;
+    }
+
+    .auth-heading h2 {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .auth-form-panel {
+        padding: 30px 22px;
+    }
+
+    .auth-mobile-brand {
+        margin-bottom: 35px;
+    }
+
+    .auth-heading {
+        margin-bottom: 28px;
+    }
+
+    .auth-heading h2 {
+        font-size: 24px;
+    }
+
+    .auth-security-note {
+        align-items: flex-start;
+        font-size: 12px;
+    }
+}
