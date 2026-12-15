@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Manage your FadesOnWheelz appointments and customer account."
+    >
+
+    <title>Customer Dashboard | FadesOnWheelz</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- FadesOnWheelz Stylesheets -->
+    <link href="/assets/css/variables.css" rel="stylesheet">
+    <link href="/assets/css/main.css" rel="stylesheet">
+    <link href="/assets/css/layout.css" rel="stylesheet">
+    <link href="/assets/css/components.css" rel="stylesheet">
+    <link href="/assets/css/pages/customer.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- Authentication Loading State -->
+    <div id="dashboardLoading" class="dashboard-loading">
+        <div class="spinner-border text-primary-brand" role="status">
+            <span class="visually-hidden">Loading dashboard...</span>
+        </div>
+
+        <p>Verifying your account...</p>
+    </div>
+
+
+    <!-- Customer Dashboard -->
+    <div class="app-layout" id="customerDashboard" hidden>
+
+        <!-- Sidebar -->
+        <aside class="app-sidebar" id="customerSidebar">
+
+            <!-- Brand -->
+            <div class="sidebar-brand">
+
+                <span class="sidebar-brand-icon">
+                    <i class="bi bi-scissors"></i>
+                </span>
+
+                <h1 class="sidebar-brand-name">
+                    FadesOn<span class="sidebar-brand-accent">Wheelz</span>
+                </h1>
+
+            </div>
+
+
+            <!-- Sidebar Navigation -->
+            <div class="sidebar-content">
+
+                <div class="sidebar-section">
+
+                    <p class="sidebar-section-title">
+                        Customer Menu
+                    </p>
+
+                    <nav class="sidebar-nav">
+
+                        <a
+                            href="#overview"
+                            class="sidebar-link active"
+                            aria-current="page"
+                        >
+                            <span class="sidebar-link-icon">
+                                <i class="bi bi-grid"></i>
+                            </span>
+
+                            <span>Dashboard</span>
+                        </a>
+
+                        <a
+                            href="#appointments"
+                            class="sidebar-link"
+                        >
+                            <span class="sidebar-link-icon">
+                                <i class="bi bi-calendar-check"></i>
+                            </span>
+
+                            <span>My Appointments</span>
+                        </a>
+
+                    </nav>
+
+                </div>
+
+            </div>
+
+
+            <!-- Sidebar Footer -->
+            <div class="sidebar-footer">
+
+                <button
+                    type="button"
+                    class="sidebar-link sidebar-logout"
+                    id="logoutButton"
+                >
+                    <span class="sidebar-link-icon">
+                        <i class="bi bi-box-arrow-left"></i>
+                    </span>
+
+                    <span>Sign Out</span>
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- Mobile Sidebar Backdrop -->
+        <div
+            class="sidebar-backdrop"
+            id="sidebarBackdrop"
+        ></div>
+
+
+        <!-- Main Application Area -->
+        <main class="app-main">
+
+            <!-- Top Navigation -->
+            <header class="app-topbar">
+
+                <div class="topbar-left">
+
+                    <button
+                        type="button"
+                        class="sidebar-toggle"
+                        id="sidebarToggle"
+                        aria-label="Open navigation menu"
+                        aria-controls="customerSidebar"
+                        aria-expanded="false"
+                    >
+                        <i class="bi bi-list"></i>
+                    </button>
+
+                    <h2 class="topbar-title">
+                        Customer Dashboard
+                    </h2>
+
+                </div>
+
+
+                <div class="topbar-right">
+
+                    <div class="topbar-user">
+
+                        <div class="avatar" id="userAvatar">
+                            <i class="bi bi-person"></i>
+                        </div>
+
+                        <p
+                            class="topbar-user-name"
+                            id="topbarUserName"
+                        >
+                            Customer
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- Dashboard Content -->
+            <div class="app-content">
+
+                <!-- Welcome Header -->
+                <section
+                    class="page-header"
+                    id="overview"
+                >
+
+                    <div>
+
+                        <h2 class="page-heading">
+                            Welcome back,
+                            <span id="welcomeUserName">Customer</span>
+                        </h2>
+
+                        <p class="page-description">
+                            Manage your grooming appointments and account.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Dashboard Statistics -->
+                <section class="content-section">
+
+                    <div class="row g-4">
+
+                        <!-- Total Appointments -->
+                        <div class="col-12 col-md-6 col-xl-4">
+
+                            <div class="stat-card">
+
+                                <div class="stat-card-content">
+
+                                    <p class="stat-card-label">
+                                        Total Appointments
+                                    </p>
+
+                                    <h3 class="stat-card-value">
+                                        <span>—</span>
+                                    </h3>
+
+                                    <p class="stat-card-footer">
+                                        Your appointment history
+                                    </p>
+
+                                </div>
+
+                                <div class="stat-card-icon">
+                                    <i class="bi bi-calendar-check"></i>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Upcoming Appointments -->
+                        <div class="col-12 col-md-6 col-xl-4">
+
+                            <div class="stat-card">
+
+                                <div class="stat-card-content">
+
+                                    <p class="stat-card-label">
+                                        Upcoming Appointments
+                                    </p>
+
+                                    <h3 class="stat-card-value">
+                                        <span>—</span>
+                                    </h3>
+
+                                    <p class="stat-card-footer">
+                                        Your scheduled appointments
+                                    </p>
+
+                                </div>
+
+                                <div class="stat-card-icon">
+                                    <i class="bi bi-clock-history"></i>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Completed Appointments -->
+                        <div class="col-12 col-md-6 col-xl-4">
+
+                            <div class="stat-card">
+
+                                <div class="stat-card-content">
+
+                                    <p class="stat-card-label">
+                                        Completed Appointments
+                                    </p>
+
+                                    <h3 class="stat-card-value">
+                                        <span>—</span>
+                                    </h3>
+
+                                    <p class="stat-card-footer">
+                                        Your completed visits
+                                    </p>
+
+                                </div>
+
+                                <div class="stat-card-icon">
+                                    <i class="bi bi-check-circle"></i>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Upcoming Appointments -->
+                <section
+                    class="content-section"
+                    id="appointments"
+                >
+
+                    <div class="app-card">
+
+                        <div class="app-card-header">
+
+                            <div>
+
+                                <h3 class="app-card-title">
+                                    Upcoming Appointments
+                                </h3>
+
+                                <p class="app-card-description">
+                                    Keep track of your next grooming sessions.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Appointment Empty State -->
+                        <div class="empty-state">
+
+                            <div class="empty-state-icon">
+                                <i class="bi bi-calendar2-x"></i>
+                            </div>
+
+                            <h4 class="empty-state-title">
+                                Your appointments will appear here
+                            </h4>
+
+                            <p class="empty-state-description">
+                                Once appointment management is connected,
+                                you will be able to view your upcoming
+                                bookings here.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- Bootstrap JavaScript -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    ></script>
+
+    <!-- Customer Dashboard JavaScript -->
+    <script
+        type="module"
+        src="/assets/js/pages/customer/dashboard.js"
+    ></script>
+
+</body>
+
+</html>
