@@ -599,13 +599,134 @@
 
                     </div>
                 </section>
-
-
-                <!-- Upcoming Appointments -->
+                <!-- Customer Appointment Management -->
                 <section
                     class="content-section"
                     id="appointments"
                 >
+                    <div class="app-card">
+
+                        <div class="app-card-header">
+                            <div>
+                                <h3 class="app-card-title">
+                                    My Appointments
+                                </h3>
+
+                                <p class="app-card-description">
+                                    View and manage your grooming appointments.
+                                </p>
+                            </div>
+
+                            <button
+                                type="button"
+                                class="btn btn-outline-primary btn-sm"
+                                id="refreshAppointmentsButton"
+                            >
+                                <i class="bi bi-arrow-clockwise me-2"></i>
+                                Refresh
+                            </button>
+                        </div>
+
+                        <!-- Loading State -->
+                        <div
+                            id="appointmentsLoading"
+                            class="booking-message"
+                        >
+                            <div class="spinner-border spinner-border-sm"></div>
+                            <span>Loading your appointments...</span>
+                        </div>
+
+                        <!-- Error State -->
+                        <div
+                            id="appointmentsError"
+                            class="alert alert-danger"
+                            role="alert"
+                            hidden
+                        >
+                            <p id="appointmentsErrorMessage" class="mb-2">
+                                Unable to load your appointments.
+                            </p>
+
+                            <button
+                                type="button"
+                                class="btn btn-outline-danger btn-sm"
+                                id="retryAppointmentsButton"
+                            >
+                                Try Again
+                            </button>
+                        </div>
+
+                        <!-- Upcoming Appointments -->
+                        <div class="appointment-group mt-4">
+
+                            <h4 class="h5 mb-3">
+                                <i class="bi bi-calendar-event me-2"></i>
+                                Upcoming Appointments
+                            </h4>
+
+                            <div
+                                id="upcomingAppointmentsContainer"
+                                class="appointment-list"
+                            ></div>
+
+                            <div
+                                id="upcomingAppointmentsEmpty"
+                                class="empty-state"
+                                hidden
+                            >
+                                <div class="empty-state-icon">
+                                    <i class="bi bi-calendar2-x"></i>
+                                </div>
+
+                                <h5 class="empty-state-title">
+                                    No upcoming appointments
+                                </h5>
+
+                                <p class="empty-state-description">
+                                    Your upcoming bookings will appear here.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <hr class="my-4">
+
+                        <!-- Appointment History -->
+                        <div class="appointment-group">
+
+                            <h4 class="h5 mb-3">
+                                <i class="bi bi-clock-history me-2"></i>
+                                Appointment History
+                            </h4>
+
+                            <div
+                                id="appointmentHistoryContainer"
+                                class="appointment-list"
+                            ></div>
+
+                            <div
+                                id="appointmentHistoryEmpty"
+                                class="empty-state"
+                                hidden
+                            >
+                                <div class="empty-state-icon">
+                                    <i class="bi bi-journal-x"></i>
+                                </div>
+
+                                <h5 class="empty-state-title">
+                                    No appointment history
+                                </h5>
+
+                                <p class="empty-state-description">
+                                    Your previous appointments will appear here.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </section>
+
 
                     <div class="app-card">
 
@@ -677,6 +798,11 @@
     <script
         type="module"
         src="/assets/js/pages/customer/booking.js"
+    ></script>
+    <!-- Customer Appointment Management JavaScript -->
+    <script
+        type="module"
+        src="/assets/js/pages/customer/appointments.js"
     ></script>
 
 </body>

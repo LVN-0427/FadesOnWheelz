@@ -24,7 +24,14 @@ export const API_ENDPOINTS = Object.freeze({
 
     APPOINTMENTS: {
         AVAILABLE_SLOTS: "/appointments/available-slots",
-        CREATE: "/appointments/"
+        CREATE: "/appointments/",
+        // Customer appointments
+        LIST_MINE: "/appointments/me",
+        CANCEL: (appointmentId) =>
+            `/appointments/${appointmentId}/cancel`,
+        // Barber appointments
+        LIST_ALL: "/appointments/",
+        UPDATE_STATUS: (appointmentId) =>
+            `/appointments/${appointmentId}/status`
     }
-
 });

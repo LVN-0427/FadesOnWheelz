@@ -1,7 +1,7 @@
 from datetime import date, datetime, time
 from decimal import Decimal
 from typing import Literal
-from pydantic import model_validator
+from pydantic import AliasPath, model_validator
 
 from pydantic import (
     BaseModel,
@@ -137,6 +137,8 @@ class AppointmentResponse(BaseModel):
     id: int
 
     customer_id: int
+    customer_name: str
+
     barber_id: int
     service_id: int
 
@@ -157,4 +159,11 @@ class AppointmentResponse(BaseModel):
     created_at: datetime
     updated_at: datetime
 
-    model_config = ConfigDict(from_attributes=True)
+    model_config = ConfigDict(
+        from_attributes=True,
+        populate_by_name=True,
+    )
+
+    customer_name: str = Field(
+        validation_alias=AliasPath("customer", "full_name")
+    )

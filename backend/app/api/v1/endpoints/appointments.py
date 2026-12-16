@@ -4,7 +4,7 @@ from zoneinfo import ZoneInfo
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
 from app.db.dependencies import get_current_user, get_db
 from app.models.appointment import Appointment
@@ -454,6 +454,7 @@ def get_all_appointments(
 
     statement = (
         select(Appointment)
+        .options(selectinload(Appointment.customer))
         .where(Appointment.barber_id == current_user.id)
         .order_by(
             Appointment.appointment_date,
