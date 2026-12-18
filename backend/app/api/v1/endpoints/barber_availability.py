@@ -28,6 +28,45 @@ def require_barber(current_user: User) -> None:
         )
 
 
+def ensure_no_overlap(
+    db: Session,
+    barber_id: int,
+    day_of_week: int,
+    start_time,
+    end_time,
+    exclude_availability_id: int | None = None,
+) -> None:
+    """
+    Prevent overlapping availability periods for the same barber
+    and weekday.
+
+    Adjacent periods are permitted.
+    """
+
+    statement = select(BarberAvailability.id).where(
+        BarberAvailability.barber_id == barber_id,
+        BarberAvailability.day_of_week == day_of_week,
+        BarberAvailability.start_time < end_time,
+        BarberAvailability.end_time > start_time,
+    )
+
+    if exclude_availability_id is not None:
+        statement = statement.where(
+            BarberAvailability.id != exclude_availability_id
+        )
+
+    overlapping_id = db.scalar(statement.limit(1))
+
+    if overlapping_id is not None:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=(
+                "This availability period overlaps with "
+                "an existing period on the selected day."
+            ),
+        )
+
+
 @router.get(
     "/",
     response_model=list[BarberAvailabilityResponse],
@@ -96,6 +135,14 @@ def create_availability(
 
     require_barber(current_user)
 
+    ensure_no_overlap(
+        db=db,
+        barber_id=current_user.id,
+        day_of_week=availability_data.day_of_week,
+        start_time=availability_data.start_time,
+        end_time=availability_data.end_time,
+    )
+
     new_availability = BarberAvailability(
         barber_id=current_user.id,
         day_of_week=availability_data.day_of_week,
@@ -159,12 +206,26 @@ def update_availability(
         availability.end_time,
     )
 
+    new_day_of_week = update_data.get(
+        "day_of_week",
+        availability.day_of_week,
+    )
+
     # Validate the combined time range, including existing values.
     if new_start_time >= new_end_time:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail="Start time must be earlier than end time.",
         )
+
+    ensure_no_overlap(
+        db=db,
+        barber_id=current_user.id,
+        day_of_week=new_day_of_week,
+        start_time=new_start_time,
+        end_time=new_end_time,
+        exclude_availability_id=availability.id,
+    )
 
     for field, value in update_data.items():
         setattr(availability, field, value)

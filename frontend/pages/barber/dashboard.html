@@ -72,6 +72,12 @@
                             </span>
                             <span>Appointments</span>
                         </a>
+                        <a href="#availability" class="sidebar-link">
+                            <span class="sidebar-link-icon">
+                                <i class="bi bi-clock-history"></i>
+                            </span>
+                            <span>Availability</span>
+                        </a>
                     </nav>
                 </div>
 
@@ -256,6 +262,88 @@
 
                     <!-- Appointment List -->
                     <div id="appointmentsList" class="appointments-list"></div>
+
+                </section>
+                <!-- Availability Management -->
+                <section id="availability" class="content-section">
+
+                    <div class="page-header">
+                        <div class="page-heading">
+                            <h2>Weekly Availability</h2>
+                            <p class="page-description">
+                                Manage your working days and appointment hours.
+                            </p>
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-2">
+                            <button
+                                type="button"
+                                class="btn btn-outline-primary"
+                                id="refreshAvailabilityButton"
+                            >
+                                <i class="bi bi-arrow-clockwise me-2"></i>
+                                Refresh
+                            </button>
+
+                            <button
+                                type="button"
+                                class="btn btn-primary"
+                                id="addAvailabilityButton"
+                            >
+                                <i class="bi bi-plus-lg me-2"></i>
+                                Add Working Hours
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Information -->
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle me-2"></i>
+                        Changes to your weekly schedule affect the appointment times
+                        customers can book.
+                    </div>
+
+                    <!-- Loading -->
+                    <div id="availabilityLoading" class="dashboard-state">
+                        <div
+                            class="spinner-border spinner-border-sm text-primary"
+                            role="status"
+                        ></div>
+                        <span>Loading your weekly schedule...</span>
+                    </div>
+
+                    <!-- Error -->
+                    <div id="availabilityError" class="alert alert-danger" hidden>
+                        <span id="availabilityErrorMessage">
+                            Unable to load your availability.
+                        </span>
+
+                        <button
+                            type="button"
+                            class="btn btn-sm btn-outline-danger ms-2"
+                            id="retryAvailabilityButton"
+                        >
+                            Retry
+                        </button>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div id="availabilityEmpty" class="dashboard-state" hidden>
+                        <i class="bi bi-calendar-x"></i>
+
+                        <h5>No working hours configured</h5>
+
+                        <p>
+                            Add your working hours to allow customers to book appointments.
+                        </p>
+                    </div>
+
+                    <!-- Weekly Schedule -->
+                    <div
+                        id="availabilitySchedule"
+                        class="availability-schedule"
+                        hidden
+                    ></div>
 
                 </section>
 

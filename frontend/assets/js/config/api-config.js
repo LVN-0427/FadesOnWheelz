@@ -33,5 +33,15 @@ export const API_ENDPOINTS = Object.freeze({
         LIST_ALL: "/appointments/",
         UPDATE_STATUS: (appointmentId) =>
             `/appointments/${appointmentId}/status`
-    }
+    },
+
+    AVAILABILITY: {
+        LIST_PUBLIC: "/barber-availability/",
+        LIST_MANAGE: "/barber-availability/manage",
+        CREATE: "/barber-availability/",
+        UPDATE: (availabilityId) =>
+            `/barber-availability/${availabilityId}`,
+        DELETE: (availabilityId) =>
+            `/barber-availability/${availabilityId}`
+    },
 });

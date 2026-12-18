@@ -14,6 +14,7 @@ import {
 } from "../../services/auth-service.js";
 
 import { initializeAppointments } from "./appointments.js";
+import { initializeAvailability } from "./availability.js";
 
 
 /* =========================================
@@ -190,8 +191,11 @@ async function initializeDashboard() {
         // Reveal the barber dashboard.
         barberDashboard.hidden = false;
 
-	// Initialize appointment management.
-	initializeAppointments();
+	    // Initialize appointment management.
+        initializeAppointments();
+
+        // Initialize barber availability management.
+        initializeAvailability();
 
         console.log("FadesOnWheelz barber dashboard initialized.");
 

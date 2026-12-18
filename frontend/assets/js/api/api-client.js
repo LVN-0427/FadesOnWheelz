@@ -49,14 +49,17 @@ function buildHeaders(customHeaders = {}, requiresAuth = true) {
  */
 async function handleResponse(response) {
 
+    // HTTP 204 means the request succeeded with no response body.
+    if (response.status === 204) {
+        return null;
+    }
+
     const contentType = response.headers.get("content-type");
 
     let responseData = null;
 
     if (contentType && contentType.includes("application/json")) {
-
         responseData = await response.json();
-
     }
 
     if (!response.ok) {
@@ -78,7 +81,6 @@ async function handleResponse(response) {
     return responseData;
 
 }
-
 
 /**
  * Send an HTTP request.
